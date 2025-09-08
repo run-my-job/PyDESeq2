@@ -1,19 +1,10 @@
 name: pr-validation
 
 # Controls when the workflow will run
-on:
-  push:
-    branches:
-      - '**'
-  pull_request:
-  schedule:
-    # Run every week day at 3h30 UTC
-    - cron: '30 3 * * 1,2,3,4,5'
-
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+on: push
 jobs:
   run_tests:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         include:
